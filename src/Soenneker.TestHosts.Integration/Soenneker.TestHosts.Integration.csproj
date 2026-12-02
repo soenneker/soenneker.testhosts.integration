@@ -50,8 +50,8 @@
         <PackageReference Include="Soenneker.Enums.DeployEnvironment" Version="11.0.269" />
         <PackageReference Include="Soenneker.Serilog.Sinks.TUnit" Version="11.0.193" />
         <PackageReference Include="Soenneker.StartupFilters.IntegrationTests" Version="11.0.156" />
-        <PackageReference Include="Soenneker.Utils.AutoBogus" Version="11.0.1026" />
-        <PackageReference Include="Soenneker.Utils.Test.AuthHandler" Version="11.0.419" />
+        <PackageReference Include="Soenneker.Utils.AutoBogus" Version="11.0.1027" />
+        <PackageReference Include="Soenneker.Utils.Test.AuthHandler" Version="11.0.420" />
     </ItemGroup>
     <ItemGroup>
     </ItemGroup>
