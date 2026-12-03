@@ -51,7 +51,7 @@
         <PackageReference Include="Soenneker.Serilog.Sinks.TUnit" Version="11.0.193" />
         <PackageReference Include="Soenneker.StartupFilters.IntegrationTests" Version="11.0.156" />
         <PackageReference Include="Soenneker.Utils.AutoBogus" Version="11.0.1028" />
-        <PackageReference Include="Soenneker.Utils.Test.AuthHandler" Version="11.0.421" />
+        <PackageReference Include="Soenneker.Utils.Test.AuthHandler" Version="11.0.422" />
     </ItemGroup>
     <ItemGroup>
     </ItemGroup>
