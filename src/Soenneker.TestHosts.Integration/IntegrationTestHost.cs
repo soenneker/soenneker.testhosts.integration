@@ -27,7 +27,7 @@ public class IntegrationTestHost : IIntegrationTestHost
 {
     private static readonly ConcurrentDictionary<string, string> _appSettingsPathCache = new(StringComparer.Ordinal);
 
-    private readonly Dictionary<Type, IFactoryHolder> _factories = new();
+    private readonly ConcurrentDictionary<Type, IFactoryHolder> _factories = new();
 
     public Faker Faker { get; private set; } = null!;
 
@@ -52,12 +52,7 @@ public class IntegrationTestHost : IIntegrationTestHost
 
     public void RegisterFactory<TStartup>(string projectName) where TStartup : class
     {
-        Type type = typeof(TStartup);
-
-        if (_factories.ContainsKey(type))
-            return;
-
-        _factories[type] = new FactoryHolder<TStartup>(projectName);
+        _factories.GetOrAdd(typeof(TStartup), static (_, name) => new FactoryHolder<TStartup>(name), projectName);
     }
 
     public Lazy<WebApplicationFactory<TStartup>> GetFactory<TStartup>() where TStartup : class
@@ -97,7 +92,7 @@ public class IntegrationTestHost : IIntegrationTestHost
                 {
                     var sink = sp.GetRequiredService<TUnitTestContextSink>();
 
-                    loggerConfiguration.MinimumLevel.Verbose().WriteTo.Async(a => a.Sink(sink)).Enrich.FromLogContext();
+                    loggerConfiguration.MinimumLevel.Verbose().WriteTo.Sink(sink).Enrich.FromLogContext();
                 });
             });
         });
@@ -134,9 +129,20 @@ public class IntegrationTestHost : IIntegrationTestHost
     /// <returns>A task that represents the asynchronous operation.</returns>
     public async ValueTask DisposeAsync()
     {
+        List<Exception>? failures = null;
         foreach (IFactoryHolder holder in _factories.Values)
         {
-            await holder.DisposeIfCreated().NoSync();
+            try
+            {
+                await holder.DisposeIfCreated().NoSync();
+            }
+            catch (Exception ex)
+            {
+                (failures ??= []).Add(ex);
+            }
         }
+
+        if (failures is not null)
+            throw new AggregateException(failures);
     }
 }
