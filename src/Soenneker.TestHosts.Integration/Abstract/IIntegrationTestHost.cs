@@ -28,7 +28,6 @@ public interface IIntegrationTestHost : IAsyncInitializer, IAsyncDisposable
     /// </summary>
     /// <typeparam name="TStartup">The startup class of the application under test.</typeparam>
     /// <param name="projectName">The name of the project containing the appsettings.json file.</param>
-    [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("The test log sink requires runtime type metadata.")]
     void RegisterFactory<TStartup>(string projectName) where TStartup : class;
 
     /// <summary>
