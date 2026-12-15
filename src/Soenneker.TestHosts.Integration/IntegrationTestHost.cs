@@ -86,7 +86,7 @@ public class IntegrationTestHost : IIntegrationTestHost
 
             builder.ConfigureServices(static services =>
             {
-                services.AddSingleton<TUnitTestContextSink>();
+                services.AddSingleton(static _ => new TUnitTestContextSink());
 
                 services.AddSerilog((sp, loggerConfiguration) =>
                 {
