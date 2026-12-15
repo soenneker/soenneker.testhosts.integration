@@ -50,6 +50,7 @@ public class IntegrationTestHost : IIntegrationTestHost
         return Task.CompletedTask;
     }
 
+    [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("The test log sink requires runtime type metadata.")]
     public void RegisterFactory<TStartup>(string projectName) where TStartup : class
     {
         _factories.GetOrAdd(typeof(TStartup), static (_, name) => new FactoryHolder<TStartup>(name), projectName);
@@ -63,6 +64,7 @@ public class IntegrationTestHost : IIntegrationTestHost
         throw new InvalidOperationException($"Factory for type {typeof(TStartup).Name} has not been registered.");
     }
 
+    [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("The TUnit log sink uses reflection to format structured properties.")]
     internal static WebApplicationFactory<T> BuildFactory<T>(WebApplicationFactory<T> factory, string projectName) where T : class
     {
         return factory.WithWebHostBuilder(builder =>
