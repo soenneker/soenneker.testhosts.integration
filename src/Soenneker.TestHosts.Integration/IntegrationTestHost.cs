@@ -27,7 +27,8 @@ public class IntegrationTestHost : IIntegrationTestHost
 {
     private static readonly ConcurrentDictionary<string, string> _appSettingsPathCache = new(StringComparer.Ordinal);
 
-    private readonly ConcurrentDictionary<Type, IFactoryHolder> _factories = new();
+    // Hosts typically register only a handful of startup types. Reads remain lock-free.
+    private readonly ConcurrentDictionary<Type, IFactoryHolder> _factories = new(concurrencyLevel: 1, capacity: 4);
 
     public Faker Faker { get; private set; } = null!;
 
