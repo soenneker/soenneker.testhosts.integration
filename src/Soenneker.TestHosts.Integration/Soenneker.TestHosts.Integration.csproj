@@ -49,7 +49,7 @@
         <PackageReference Include="Soenneker.Enums.DeployEnvironment" Version="11.0.281" />
         <PackageReference Include="Soenneker.Serilog.Sinks.TUnit" Version="11.0.218" />
         <PackageReference Include="Soenneker.StartupFilters.IntegrationTests" Version="11.0.159" />
-        <PackageReference Include="Soenneker.Utils.AutoBogus" Version="11.0.1069" />
+        <PackageReference Include="Soenneker.Utils.AutoBogus" Version="11.0.1070" />
         <PackageReference Include="Soenneker.Utils.Test.AuthHandler" Version="11.0.457" />
     </ItemGroup>
     <ItemGroup>
